@@ -685,28 +685,38 @@
            MODE NUIT / DARK MODE
            ========================================================= */
 
-        /* Bouton de bascule dans la navbar */
+        /* Bouton flottant de bascule du thème (bas à gauche) */
         .theme-toggle {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            color: #fff;
-            width: 40px;
-            height: 40px;
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 999;
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
-            display: inline-flex;
+            border: none;
+            display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.1rem;
             cursor: pointer;
-            margin-left: 14px;
-            flex-shrink: 0;
+            background-color: var(--dark-color);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease;
         }
         .theme-toggle:hover {
-            background-color: var(--accent-color);
-            color: var(--dark-color);
-            border-color: var(--accent-color);
-            transform: rotate(-20deg);
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-3px) rotate(-15deg);
+        }
+        .dark-theme .theme-toggle {
+            background-color: var(--dark-surface);
+            color: var(--primary-color);
+        }
+        .dark-theme .theme-toggle:hover {
+            background-color: var(--primary-color);
+            color: #fff;
         }
 
         /* Palette sombre (variables redéfinies sur <html>) */
@@ -717,6 +727,7 @@
             --dark-text: #e7e9ec;
             --dark-muted: #9aa5ae;
             --dark-border: #333d45;
+            --dark-banner: #1a212a;      /* bandeaux : nav, footer, en-têtes */
         }
 
         .dark-theme body {
@@ -743,8 +754,12 @@
         .dark-theme .text-muted {
             color: var(--dark-muted) !important;
         }
-        .dark-theme #tps .text-accent {
-            color: var(--accent-color) !important; /* retour au doré lumineux sur fond sombre */
+        /* Textes & icônes dorés -> orange en mode nuit */
+        .dark-theme .text-accent,
+        .dark-theme #tps .text-accent,
+        .dark-theme .hero-subtitle,
+        .dark-theme .timeline-date {
+            color: var(--primary-color) !important;
         }
 
         /* Surfaces : cartes, timeline, qualités, listes, accordéon, bg-white */
@@ -763,8 +778,22 @@
         .dark-theme .timeline-content {
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
         }
+        /* Bandeaux bleu nuit (#263238) -> intégrés au thème sombre */
         .dark-theme .card-header {
+            background-color: var(--dark-banner) !important;
+            color: var(--dark-text) !important;
             border-color: var(--dark-border);
+        }
+        .dark-theme .navbar {
+            background-color: var(--dark-banner);
+        }
+        .dark-theme footer {
+            background-color: var(--dark-banner);
+        }
+
+        /* Bannière d'accueil assombrie en mode nuit */
+        .dark-theme .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82)), url('banner.png');
         }
 
         /* Anneau du point de la timeline = couleur du fond */
@@ -880,9 +909,6 @@
     <nav class="navbar navbar-expand-xl navbar-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#">Romain Aubrée <span class="badge bg-success">BTS SIO</span></a>
-            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Mode nuit">
-                <i class="fas fa-moon"></i>
-            </button>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -2495,6 +2521,10 @@
             <p>&copy; <span id="currentYear">2026</span> Romain Aubrée - Portfolio BTS SIO. Tous droits réservés.</p>
         </div>
     </footer>
+
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Mode nuit">
+        <i class="fas fa-moon"></i>
+    </button>
 
     <a class="back-to-top" href="#home">
         <i class="fas fa-arrow-up"></i>
